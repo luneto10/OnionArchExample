@@ -143,4 +143,10 @@ fabric.properties
 go.work
 .env
 
+.idea/
+!.idea/runConfigurations/
+!.idea/vcs.xml
+!.idea/modules.xml
+*.iml
+
 # End of https://www.toptal.com/developers/gitignore/api/go
