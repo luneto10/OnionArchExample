@@ -1,0 +1,153 @@
+basePath: /api/v1
+definitions:
+  dto.CreateTaskRequest:
+    properties:
+      description:
+        type: string
+      title:
+        type: string
+    type: object
+  dto.PlainAPIResponse:
+    properties:
+      data: {}
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  dto.TaskItemAPIResponse:
+    properties:
+      data:
+        $ref: '#/definitions/dto.TaskResponse'
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  dto.TaskListAPIResponse:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/dto.TaskResponse'
+        type: array
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  dto.TaskResponse:
+    properties:
+      assignee_id:
+        type: string
+      status:
+        type: string
+      task_id:
+        type: string
+      title:
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: This is a sample Onion Architecture server.
+  title: Task Management API
+  version: "1.0"
+paths:
+  /tasks:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.TaskListAPIResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.PlainAPIResponse'
+      summary: List all tasks
+      tags:
+      - tasks
+    post:
+      consumes:
+      - application/json
+      description: Creates a new task with the provided title and description
+      parameters:
+      - description: Task Creation Data
+        in: body
+        name: task
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateTaskRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/dto.PlainAPIResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.PlainAPIResponse'
+      summary: Create a task
+      tags:
+      - tasks
+  /tasks/{id}:
+    get:
+      parameters:
+      - description: Task ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.TaskItemAPIResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.PlainAPIResponse'
+      summary: Get a task
+      tags:
+      - tasks
+    put:
+      consumes:
+      - application/json
+      description: Updates the description of an existing task by ID
+      parameters:
+      - description: Task ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Updated Task Description
+        in: body
+        name: task
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateTaskRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.PlainAPIResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.PlainAPIResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.PlainAPIResponse'
+      summary: Update task description
+      tags:
+      - tasks
+swagger: "2.0"

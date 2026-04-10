@@ -1,0 +1,9 @@
+id,title,description,status
+0427a5ea-8076-4eeb-b16d-ab7676d333f6,string,string,TODO
+8dba900d-72a4-4dc4-93f0-18d7dd9c55d7,string,task nova deus,TODO
+72bf2f56-a451-414a-b252-3377490f3b77,Setup Onion Architecture,"Define domain, application, and infra layers",TODO
+7ec009b6-1bf6-4139-bc00-37d2fa7413d2,Implement CSV Persistence,Use gocsv to save data to flat files,TODO
+3964242d-58fc-4f13-a99b-fa3f3206e84d,Build Next.js Frontend,Create a beautiful dashboard for tasks,TODO
+cf07d544-f06d-4268-8feb-fc7aaccd2d35,string,string,TODO
+afa3dff6-2916-4f24-80dc-3f3430e2bebc,string,string,TODO
+f7be94c9-fc3d-4fbc-962b-9482f08feee4,string,string,TODO
